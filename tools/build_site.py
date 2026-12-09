@@ -12,7 +12,7 @@ from urllib.parse import unquote, urlparse
 ROOT = Path(__file__).resolve().parents[1]
 DESTINATION = ROOT / "site-dist"
 PUBLIC_FILES = (
-    "index.html", "404.html", "manifest.json", "og-image.png",
+    "index.html", "404.html", "favicon.ico", "manifest.json", "og-image.png",
     "robots.txt", "sitemap.xml",
 )
 PUBLIC_DIRECTORIES = (
