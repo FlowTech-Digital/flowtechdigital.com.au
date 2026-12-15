@@ -17,6 +17,7 @@
     'care-basic': { title: 'Basic Care', price: '$99/month', value: 99, category: 'website-care', scope: 'Monthly care for an eligible existing website. We confirm the platform, access, included allowance and recurring arrangement before issuing an invoice.' },
     'care-standard': { title: 'Standard Care', price: '$199/month', value: 199, category: 'website-care', scope: 'Monthly care with a defined update allowance. We assess your existing website and confirm the included work and recurring arrangement first.' },
     'care-plus': { title: 'Plus Care', price: '$399/month', value: 399, category: 'website-care', scope: 'Monthly care for a website needing a broader support allowance. Platform suitability, access and included work are agreed before you proceed.' },
+    'partner-sprint': { title: 'Agency Partner Sprint', price: 'From $1,200 ex-GST', value: 1200, category: 'agency-partner', scope: 'White-label Cloudflare migrations, DNS/DMARC hardening, Playwright launch QA, tracking cleanup or governed AI intake automation ($85–$110/hr or $1,200–$3,500 fixed sprint ex-GST).' },
     'ai-starter': { title: 'AI Starter', price: 'From $499', value: 499, category: 'ai-influencer', scope: 'A starting point for an AI influencer project. Tell us about the purpose, audience and content you need.' },
     'ai-professional': { title: 'AI Professional', price: 'From $999', value: 999, category: 'ai-influencer', scope: 'A broader AI influencer package. We confirm your content needs, deliverables and final quote before you proceed.' },
     'ai-enterprise': { title: 'AI Enterprise', price: 'From $1,999', value: 1999, category: 'ai-influencer', scope: 'A more extensive AI influencer project. We assess the intended channels, content and requirements with you.' },
@@ -49,6 +50,7 @@
     var isFix = select.value === 'website-fix-sprint';
     var isCare = offer.category === 'website-care';
     var isPolish = select.value === 'brand-polish';
+    var isPartner = select.value === 'partner-sprint';
     var needsWebsite = isFix || isCare;
     document.getElementById('offer-title').textContent = offer.title;
     document.getElementById('offer-price').textContent = offer.price;
@@ -59,16 +61,19 @@
     document.getElementById('website-optional').hidden = needsWebsite;
     document.getElementById('website-help').textContent = needsWebsite
       ? 'Required for this service. Use the full address, starting with https:// or http://.'
+      : isPartner ? 'Share your agency URL or the client site involved (optional).'
       : 'If you have a website, use its full address, starting with https:// or http://.';
-    document.getElementById('problem-label').textContent = isFix ? 'What isn’t working?' : isPolish ? 'What would you like to polish?' : isCare ? 'What does your website need?' : 'What would you like to improve?';
+    document.getElementById('problem-label').textContent = isFix ? 'What isn’t working?' : isPolish ? 'What would you like to polish?' : isCare ? 'What does your website need?' : isPartner ? 'What technical work would you like to offload?' : 'What would you like to improve?';
     document.getElementById('problem-help').textContent = isFix
       ? 'Describe one issue and where you see it. A page link and the device or browser you use can help.'
       : isPolish ? 'Tell us about your existing logo or identity, the two platforms you need covers for, and the assets you already have.'
       : isCare ? 'Tell us about your website platform, the updates you expect and any existing support arrangement.'
+      : isPartner ? 'Share the client stack (Cloudflare/DNS/DMARC, launch QA, tracking or AI intake), desired timing and whether you prefer hourly or fixed-sprint.'
       : 'A few clear sentences are enough to get started.';
     message.placeholder = isFix ? 'For example: the quote button doesn’t respond on my phone.'
       : isPolish ? 'For example: our logo is ready, but our YouTube and Facebook covers need a consistent finish.'
       : isCare ? 'For example: we need monthly content updates and help maintaining our existing website.'
+      : isPartner ? 'For example: we need Cloudflare Pages migration, DMARC hardening and Playwright QA for two client trade sites next week.'
       : 'Tell us what isn’t working, or what you would like to create.';
   }
   var requested = new URLSearchParams(window.location.search).get('offer');

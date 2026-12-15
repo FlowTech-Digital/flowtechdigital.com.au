@@ -16,7 +16,7 @@ PUBLIC_FILES = (
     "robots.txt", "sitemap.xml",
 )
 PUBLIC_DIRECTORIES = (
-    "assets", "favicons", "services", "about", "contact", "intake-form",
+    "assets", "favicons", "services", "partners", "about", "contact", "intake-form",
     "privacy", "terms",
 )
 WEB_EXTENSIONS = {
