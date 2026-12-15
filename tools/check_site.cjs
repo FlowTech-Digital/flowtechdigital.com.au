@@ -9,7 +9,7 @@ const root = path.resolve(process.env.SITE_ROOT || 'site-dist');
 const output = path.resolve(process.env.QA_OUTPUT || 'qa-results');
 fs.mkdirSync(output, { recursive: true });
 const checks = [], errors = [], blocked = new Set();
-const routes = ['/', '/services/', '/intake-form/', '/about/', '/contact/', '/privacy/', '/terms/', '/services/ai-influencer/', '/404.html'];
+const routes = ['/', '/services/', '/partners/', '/intake-form/', '/about/', '/contact/', '/privacy/', '/terms/', '/services/ai-influencer/', '/404.html'];
 const mime = { '.html':'text/html; charset=utf-8','.css':'text/css','.js':'application/javascript','.svg':'image/svg+xml','.png':'image/png','.jpg':'image/jpeg','.ttf':'font/ttf','.ico':'image/x-icon','.json':'application/json' };
 const localFile = (urlPath) => {
   let file = path.resolve(root, '.' + decodeURIComponent(urlPath));
@@ -79,7 +79,7 @@ let browser;
         }
       }
       record('Responsive content, fonts, images and references',{ route,width });
-      if ((width===390 || width===1440) && ['/', '/services/', '/intake-form/', '/contact/'].includes(route)) {
+      if ((width===390 || width===1440) && ['/', '/services/', '/partners/', '/intake-form/', '/contact/'].includes(route)) {
         const slug = route==='/' ? 'home' : route.split('/')[1];
         await page.screenshot({ path:path.join(output,`${slug}_${width}.png`),fullPage:true });
       }
@@ -98,7 +98,7 @@ let browser;
     }
   }
   await context.close();
-  const ids=['website-fix-sprint','brand-polish','launch','business','pro','logo-essentials','brand-identity','brand-launch','ai-starter','ai-professional','ai-enterprise','care-basic','care-standard','care-plus','not-sure'];
+  const ids=['website-fix-sprint','brand-polish','launch','business','pro','logo-essentials','brand-identity','brand-launch','partner-sprint','ai-starter','ai-professional','ai-enterprise','care-basic','care-standard','care-plus','not-sure'];
   const selected = await browser.newContext({viewport:{width:390,height:900},reducedMotion:'reduce'});
   await setup(selected); const formPage=await selected.newPage();
   for (const id of ids) {
